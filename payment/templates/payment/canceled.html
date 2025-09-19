@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Payment Canceled{% endblock %}
+
+{% block content %}
+  <div class="alert alert-warning" role="alert">
+    <h4 class="alert-heading">Payment Canceled</h4>
+    <p>You have canceled the payment process.</p>
+    <hr>
+    <p class="mb-0">Your order has not been completed. You can try placing the order again from your <a href="{% url 'cart:cart_detail' %}" class="alert-link">shopping cart</a>.</p>
+  </div>
+  <p><a href="{% url 'shop:product_list' %}" class="btn btn-secondary">Continue shopping</a></p>
+{% endblock %} 

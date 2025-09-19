@@ -1,0 +1,16 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block object-tools-items %}
+  {# Add a link to the custom sales report #}
+  {% if sales_report_url %}
+  <li>
+    <a href="{{ sales_report_url }}" class="addlink">
+      Sales Report
+    </a>
+  </li>
+  {% endif %}
+  
+  {# Include the default items (like 'Add order +') #}
+  {{ block.super }}
+{% endblock %} 

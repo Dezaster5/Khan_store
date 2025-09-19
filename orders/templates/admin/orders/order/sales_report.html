@@ -1,0 +1,47 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <h1>{{ title }}</h1>
+
+  <div class="module" id="sales-summary">
+    <h2>Summary</h2>
+    <div class="results">
+      <p><strong>Total Revenue (from paid orders):</strong> ${{ total_revenue|floatformat:2 }}</p>
+    </div>
+  </div>
+
+  <div class="module" id="top-products">
+    <h2>Top 5 Products (by quantity sold in paid orders)</h2>
+    {% if top_products %}
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Total Quantity Sold</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in top_products %}
+        <tr>
+          <td>{{ product.product__name }}</td>
+          <td>{{ product.total_sold }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No sales data available yet.</p>
+    {% endif %}
+  </div>
+
+  {# Placeholder for more detailed reports later #}
+  {# e.g., Daily/Monthly Revenue, Charts, etc. #}
+
+  <p><a href="{% url 'admin:orders_order_changelist' %}" class="button">&larr; Back to Orders</a></p>
+
+</div>
+{% endblock %} 

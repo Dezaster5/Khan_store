@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Pay for Order {{ order.id }}{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Order Summary</h1>
+  <p>You are about to pay for order #{{ order.id }}.</p>
+
+  <div class="order-info mb-4">
+    <h3 class="mb-3">Order Details</h3>
+    <ul class="list-group">
+      {% for item in order.items.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ item.quantity }}x {{ item.product.name }}
+          <span>${{ item.get_cost }}</span>
+        </li>
+      {% endfor %}
+      <li class="list-group-item d-flex justify-content-between align-items-center active">
+        <strong>Total</strong>
+        <strong>${{ order.get_total_cost }}</strong>
+      </li>
+    </ul>
+  </div>
+
+  <form method="post">
+      {% csrf_token %}
+      <p>Click the button below to proceed to secure payment with Stripe.</p>
+      <button type="submit" class="btn btn-primary btn-lg">Pay with Stripe</button>
+  </form>
+
+{% endblock %} 

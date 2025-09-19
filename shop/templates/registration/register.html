@@ -1,0 +1,40 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <h2 class="mb-4 text-center">Sign Up</h2>
+      <p class="text-center">Please, use the following form to sign-up:</p>
+        {% if form.errors %}
+          <div class="alert alert-warning" role="alert">
+            Please correct the error{{ form.errors|pluralize:"s" }} below.
+          </div>
+        {% endif %}
+
+      <form method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+        
+        {% for field in form %}
+          <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+              <div id="{{ field.id_for_label }}_help" class="form-text">{{ field.help_text|safe }}</div>
+            {% endif %}
+            {% if field.errors %}
+              <div class="invalid-feedback d-block">
+                 {{ field.errors|striptags }}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-success">Sign up</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %} 

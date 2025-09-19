@@ -1,0 +1,15 @@
+{% extends "shop/base.html" %}
+
+{% block title %}
+  Thank you
+{% endblock %}
+
+{% block content %}
+  <div class="alert alert-success" role="alert">
+    <h4 class="alert-heading">Thank you!</h4>
+    <p>Your order has been successfully placed. Your order number is <strong>{{ order.id }}</strong>.</p>
+    <hr>
+    <p class="mb-0">We will process your order shortly. If you chose delivery, we will notify you when it's on its way.</p>
+  </div>
+  <p><a href="{% url 'shop:product_list' %}" class="btn btn-secondary">Continue shopping</a></p>
+{% endblock %} 

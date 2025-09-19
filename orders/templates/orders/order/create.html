@@ -1,0 +1,61 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}
+  Checkout
+{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">Checkout</h1>
+
+  <div class="order-info mb-5">
+    <h3 class="mb-3">Your Order Summary</h3>
+    <ul class="list-group">
+      {% for item in cart %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ item.quantity }}x {{ item.product.name }}
+          <span>${{ item.total_price }}</span>
+        </li>
+      {% endfor %}
+      <li class="list-group-item d-flex justify-content-between align-items-center active">
+        <strong>Total</strong>
+        <strong>${{ cart.get_total_price }}</strong>
+      </li>
+    </ul>
+  </div>
+
+  <div class="order-form">
+    <h3 class="mb-3">Shipping Information</h3>
+    <form method="post" class="needs-validation" novalidate>
+      {% csrf_token %}
+      
+      {% for field in form %}
+          <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+             {% if field.name == 'delivery_method' %}
+                {# Special rendering for radio buttons #}
+                 <div class="d-flex flex-wrap">
+                {% for choice in field %}
+                    <div class="form-check me-3">{{ choice.tag }} <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label></div>
+                {% endfor %}
+                </div>
+            {% else %}
+                 {{ field }} 
+            {% endif %}
+             {% if field.help_text %}
+              <div id="{{ field.id_for_label }}_help" class="form-text">{{ field.help_text|safe }}</div>
+            {% endif %}
+            {% if field.errors %}
+              <div class="invalid-feedback d-block">
+                 {{ field.errors|striptags }}
+              </div>
+            {% endif %}
+          </div>
+      {% endfor %}
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">Place order</button>
+      </div>
+    </form>
+  </div>
+{% endblock %} 

@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Khan store{% endblock %}</title>
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <link rel="stylesheet" href="{% static "css/base.css" %}">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="/">Khan Store</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <div class="cart nav-link">
+                                {% with total_items=cart|length %}
+                                    {% if total_items > 0 %}
+                                        <a href="{% url "cart:cart_detail" %}" class="text-dark text-decoration-none">
+                                            Cart: {{ total_items }} item{{ total_items|pluralize }}, ${{ cart.get_total_price }}
+                                        </a>
+                                    {% else %}
+                                        Your cart is empty.
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="user-auth nav-link">
+                                {% if request.user.is_authenticated %}
+                                    <span class="me-2">Hello {{ request.user.first_name|default:request.user.username }}!</span>
+                                    <a href="{% url 'shop:profile' %}" class="btn btn-outline-info btn-sm me-2">My Profile</a>
+                                    <a href="{% url 'logout' %}" class="btn btn-outline-secondary btn-sm">Logout</a>
+                                {% else %}
+                                    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm me-2">Login</a>
+                                    <a href="{% url 'shop:signup' %}" class="btn btn-primary btn-sm">Sign Up</a>
+                                {% endif %}
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div id="content" class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <!-- Bootstrap Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    </body>
+</html>

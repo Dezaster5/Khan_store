@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Payment Error{% endblock %}
+
+{% block content %}
+  <div class="alert alert-danger" role="alert">
+    <h4 class="alert-heading">Payment Error</h4>
+    <p>There was an error processing your payment request.</p>
+    <hr>
+    <p class="mb-0">Please try again later or contact support if the problem persists.</p>
+  </div>
+  <p><a href="{% url 'shop:product_list' %}" class="btn btn-secondary">Back to Shop</a></p>
+{% endblock %} 

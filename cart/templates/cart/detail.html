@@ -1,0 +1,68 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}
+    Your shopping cart
+{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Your shopping cart</h1>
+    {% if cart %}
+    <table class="table table-hover align-middle mb-4">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Image</th>
+                <th scope="col">Product</th>
+                <th scope="col">Quantity</th>
+                <th scope="col" class="text-end">Unit price</th>
+                <th scope="col" class="text-end">Price</th>
+                <th scope="col">Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+                {% with product=item.product %}
+                    <tr>
+                        <td>
+                            <a href="{{ product.get_absolute_url }}">
+                                <img src="{% if product.image %}{{ product.image.url }}{% else %}{% static "img/no_image.png" %}{% endif %}" alt="{{ product.name }}" style="height: 60px; width: auto;">
+                            </a>
+                        </td>
+                        <td>{{ product.name }}</td>
+                        <td>
+                            <form action="{% url "cart:cart_add" product.id %}" method="post" class="d-flex">
+                                {{ item.update_quantity_form.quantity }} 
+                                {{ item.update_quantity_form.override }}
+                                <button type="submit" class="btn btn-sm btn-outline-secondary ms-2">Update</button>
+                                {% csrf_token %}
+                            </form>
+                        </td>
+                        <td class="text-end">${{ item.price }}</td>
+                        <td class="text-end fw-bold">${{ item.total_price }}</td>
+                        <td class="text-center">
+                            <form action="{% url "cart:cart_remove" product.id %}" method="post">
+                                <button type="submit" class="btn btn-sm btn-danger">X</button>
+                                {% csrf_token %}
+                            </form>
+                        </td>
+                    </tr>
+                {% endwith %}
+            {% endfor %}
+            <tr class="table-light">
+                <td colspan="4" class="text-end fw-bold">Total</td>
+                <td class="text-end fw-bold">${{ cart.get_total_price }}</td>
+                <td></td> {# Empty cell for remove column #}
+            </tr>
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-between">
+        <a href="{% url "shop:product_list" %}" class="btn btn-secondary">Continue shopping</a>
+        <a href="{% url 'orders:order_create' %}" class="btn btn-primary">Proceed to Checkout</a> {# Updated link #}
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+      Your cart is empty.
+    </div>
+     <p><a href="{% url "shop:product_list" %}" class="btn btn-secondary">Continue shopping</a></p>
+    {% endif %}
+{% endblock %}
